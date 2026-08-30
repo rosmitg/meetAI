@@ -1,0 +1,69 @@
+Meeting: Fernback AI — Weekly Sync
+Date: 2026-05-19
+Attendees: Kat (CEO), Sarah (PM), James (AI/Backend Eng), Marcus (Frontend Eng), Lena (Sales Lead)
+
+Kat: okay Lena's joining us today, hey Lena
+
+Lena: hey everyone, sorry I've missed the last couple of these, been heads down with a client renewal
+
+Kat: no worries, glad you're here, we'll catch you up as we go. let's do quick updates, James how'd the bulk import thing go
+
+James: yeah that's resolved, turned out to be a data formatting issue on their end actually, not really our bug, but I added better error messaging so it's clearer next time something like that happens
+
+Kat: oh good, so not our bug but we made it better anyway, I like that
+
+James: yeah figured it was worth the small fix
+
+Kat: okay, and Smart Follow-up, we actually gave a couple pilot customers early access to that this week I think, Lena you might have some feedback on this actually
+
+Lena: oh yeah, so mixed bag honestly, one customer specifically said the email that got sent out kind of confused them, they thought it was written by an actual person and got a little weirded out when they realized it wasn't, like it felt slightly dishonest to them even though nothing dishonest was said
+
+Sarah: hm, that's one customer though, out of how many got early access
+
+Lena: um, I think three got access, but only the one mentioned it directly, could be others feel similar and just didn't say anything, hard to know
+
+Sarah: I mean, one loud customer isn't really a trend necessarily, I don't want us to overcorrect based on a single data point, especially if it's not representative
+
+Lena: that's fair, I'm just relaying what came in, wanted you all to have it
+
+Kat: no it's good to raise, always better to know. James, technically speaking, is there something we could do here, like some kind of review step before it actually sends
+
+James: yeah I mean, we could add an approval step, human reviews it before it goes out, that would fix the trust issue
+
+Kat: how long would something like that take
+
+James: um, a day probably, to add a basic approval step
+
+Kat: okay let's do that, feels like the safer move for trust, especially this early
+
+James: yeah actually wait, sorry, let me actually think this through properly instead of just guessing, a day is probably wrong, there's more to it than I was thinking, I'd need a queue system for pending emails, plus the actual UI for reviewing them which is Marcus's side, so more realistically it's like three days total between the two of us
+
+Marcus: yeah I'd need to build that review screen, so my time on top of that too, three days feels about right combined
+
+Kat: okay three days then, let's do it, better to be safe here than fast
+
+Sarah: makes sense to me
+
+Kat: alright, oh, unrelated but Sarah, did you ever confirm that thing about the client complaint from a couple weeks back
+
+Sarah: oh right, yes, I did track that down actually, turned out it was about the demo call running long, not related to the follow up emails at all, so unrelated to what we're building, just a sales process thing
+
+Kat: okay good, glad that's resolved, thanks for closing the loop on that
+
+Lena: oh was that the client I think I know who that is actually, I can mention it to whoever ran that demo
+
+Kat: yeah that'd be good, small thing but worth a nudge
+
+Kat: okay, James, how's bandwidth in general, I feel like we've mentioned you being stretched a few times now
+
+James: [sighs] yeah I mean, it's fine, I'll manage, just, this is like the third week in a row I'm juggling multiple things, the follow up feature, random bugs, now this approval step, it adds up
+
+Kat: yeah no I hear you, that's fair, we keep saying we'll talk about hiring and then something else comes up, let's actually put a pin in that, I don't want to keep punting on it
+
+James: appreciate that
+
+Kat: okay, so today, add the human approval step before send, three days, James and Marcus together on that. Lena, anything else from your side before we wrap
+
+Lena: no that's it from me, just wanted to flag the feedback
+
+Kat: appreciate you bringing it, alright let's leave it there, thanks everyone

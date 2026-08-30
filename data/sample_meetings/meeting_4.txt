@@ -1,0 +1,79 @@
+Meeting: Fernback AI — Weekly Sync
+Date: 2026-05-26
+Attendees: Kat (CEO), Sarah (PM), James (AI/Backend Eng), Marcus (Frontend Eng)
+
+Kat: alright week four, big one today I think, feature's basically done right, demo's next week for the board
+
+Sarah: yeah that's right, next Wednesday
+
+Kat: okay let's get into it, James, where are we
+
+James: yeah it's done, the approval step is in and working, tested it a bunch this week, generation quality is honestly pretty good now too, way less robotic than a few weeks ago
+
+Kat: oh nice, what changed
+
+James: mostly just iterating on the prompt with more of Sarah's real examples, plus I added a step where it references something specific from the call transcript instead of just generic pricing talk, makes it feel more personal
+
+Kat: that's great, okay so are we good to ship
+
+James: yeah I think so, though honestly, small concern, I'm a little worried people are just going to auto-approve everything without actually reading it, which kind of defeats the whole point of having the safety step in the first place, like we added it for trust but if nobody's actually reviewing then it's just theater
+
+Sarah: yeah that's a fair concern, I don't think it's blocking for the demo though, maybe something we watch once we have real usage data
+
+Kat: agreed, let's ship it, get real data, then decide if the approval step needs rework, no point guessing right now
+
+Marcus: yeah plus once we see actual approve versus reject rates we'll know pretty quickly if it's just a rubber stamp or not
+
+Kat: good point, okay so, ship to pilot customers, we'll instrument it to track that
+
+Kat: actually, hold on, unrelated thought just occurred to me, going back to something from way earlier, remember week one we said no third party tools, build everything in house for this feature. I've been thinking, longer term, like once we're at real scale, should we actually evaluate a vendor for some of this, I don't want us reinventing the wheel forever if there's something good out there
+
+James: [laughs] that's kind of funny given we specifically decided not to do that like a month ago
+
+Kat: yeah I know, I know, nothing decided, just thinking out loud, wanted to flag it for later, not today's problem
+
+Sarah: I mean if it ever comes up seriously I'd want to loop in what Lena's hearing from customers too, since she'd know if any of them are already using something like that
+
+Kat: yeah good call, okay, tabling that, just wanted it on the record
+
+Kat: alright, oh, one more update, actually going back to the Close CRM thing, that's now come up a third time, different customer again
+
+Sarah: yeah I saw that too, still feels like a niche request but three is starting to feel less like a coincidence
+
+Kat: yeah let's actually put that on the list to properly evaluate soon, not urgent but let's not keep letting it slide either
+
+Sarah: I'll write it up properly this time instead of just a mental note
+
+Kat: perfect
+
+James: can I just say something actually, sorry to bring the mood down a bit, but I've been the only one touching any of the AI work for a month now, the follow up feature, the approval step, all of it, and I keep bringing up needing another engineer and it keeps kind of getting pushed to next time, I'm not trying to be dramatic about it but I am getting pretty burnt out honestly
+
+Kat: no, you're right, and I'm sorry, that's on me, we keep saying we'll talk about it and then something else takes priority, let's actually make this a real conversation this week, not just a mention in a meeting
+
+Sarah: yeah agreed, this is the fourth time it's come up now, feels like it needs to actually get resolved not just acknowledged
+
+Marcus: yeah for what it's worth I've noticed it too, James has been carrying a lot
+
+James: appreciate that, yeah
+
+Kat: okay no more punting, James let's grab time this week, just the two of us, actually figure out a plan, timeline, budget, all of it
+
+James: sounds good, thank you
+
+Marcus: oh random but did anyone hear we might be moving offices next month, heard it from someone in the building group chat
+
+Kat: [laughs] first I'm hearing of it, is that even confirmed
+
+Marcus: not sure, just heard a rumor, figured I'd mention it
+
+Kat: okay well if it's real I'm sure we'll hear officially, anyway, let's get back on track, I think we're basically done here
+
+Kat: so to summarize, ship Smart Follow-up to three pilot customers Friday, instrument approval versus reject rates, James and I have a real hiring conversation this week, Sarah to properly write up the Close integration request since it's now come up three times, and the vendor evaluation idea is tabled for later, not urgent
+
+Sarah: sounds right to me
+
+James: yep
+
+Marcus: good with me
+
+Kat: alright, thanks everyone, good week, talk next week

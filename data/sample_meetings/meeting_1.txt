@@ -1,0 +1,89 @@
+Meeting: Fernback AI — Weekly Sync
+Date: 2026-05-05
+Attendees: Kat (CEO), Sarah (PM), James (AI/Backend Eng), Marcus (Frontend Eng)
+
+Kat: okay I think we're all here, Lena's out today she's with a client, so it's just us four. um let's get started, I know we've got a few things on the agenda, the big one is the Smart Follow-up feature but let's do quick updates first, Marcus you want to go
+
+Marcus: yeah sure, so I finished the dashboard redesign, that's out to like ten percent of users right now, seems fine so far, no big complaints, I'll widen the rollout probably Thursday if nothing breaks
+
+Kat: nice okay. Sarah?
+
+Sarah: um, mostly been doing customer interviews this week, talked to like six people, general theme is people want more automation around follow ups, which is perfect timing because that's kind of what we're about to talk about. also had a weird one, a customer asked if we could integrate with some tool called Close, I hadn't heard of it, I think it's a competitor CRM actually now that I think about it, so that was kind of funny, they wanted us to integrate with a competitor
+
+Kat: [laughs] that's a new one
+
+Sarah: yeah right, anyway I said I'd note it down but no promises
+
+Kat: okay cool, James?
+
+James: yeah so I spent most of the week just kind of exploring options for the follow up email thing, I'll get into that in a sec, also fixed that weird bug where notifications were double sending, that's live now
+
+Kat: oh good, I saw a couple people mention that actually, glad that's fixed
+
+James: yeah it was an annoying one, took longer than I expected, some race condition in the queue
+
+Kat: okay so let's get into the main thing, the Smart Follow-up feature. so context for everyone, the idea basically is after a sales call happens the AI automatically drafts a follow up email for the rep instead of them writing it from scratch every time. Sarah's customer interviews this week kind of backed this up too
+
+Sarah: yeah exactly, like I said, big theme, people are drowning in manual follow up work
+
+Kat: right so James, you were looking into how we'd actually build this
+
+James: yeah so there's basically two paths, we could buy some existing tool that does AI email generation and bolt it onto our product, or we build it ourselves using like the Claude API directly
+
+Kat: what's your gut on that
+
+James: honestly I think build it ourselves, it's not that complicated technically, and if we buy some third party thing we're paying per seat or per email or whatever their pricing model is and we lose control over the quality, like we can't really customize the tone or how it references the call
+
+Marcus: yeah agree with that, also those tools tend to be kind of generic, I've used a couple in past jobs and they always sound like a template
+
+Kat: okay yeah let's not buy something here, let's build it in house, keep it lean, that fits with how we've been doing things anyway
+
+James: cool yeah that's what I was leaning towards
+
+Kat: alright so James this is yours then, how long you thinking
+
+James: um, let me think, I'd say three weeks, maybe a bit less if the prompt engineering side goes smoothly, that's honestly the part I'm least sure about, getting the tone right
+
+Kat: three weeks okay, let's timebox it there for now, we can adjust if needed
+
+Sarah: quick number by the way, I think we had two customers specifically ask for something like this last month — actually hold on, no, I'm thinking of the wrong thing, that was the calendar sync request, this was different, um, yeah I think it was three customers who asked for the follow up thing specifically, not two, sorry
+
+Kat: okay three, good, that's helpful context, definitely validates doing this
+
+Marcus: [laughs] as long as it doesn't end up writing better breakup texts than follow up emails, honestly my ex could've used something like this
+
+Sarah: [laughs] oh my god
+
+James: ha, no comment on that one
+
+Kat: [laughs] okay okay let's stay focused, so Marcus, real quick before we move on, actually wait, going back to the dashboard thing for a second, when you said ten percent rollout, is that random users or is it a specific segment
+
+Marcus: uh it's random, well, random within like active users in the last thirty days, so not literally random across everyone
+
+Kat: got it that makes sense, okay sorry go on
+
+Marcus: no that was it, nothing else really
+
+Kat: okay so back to Smart Follow-up, so James owns the build end to end. Sarah can you scope out what the actual content of these emails should look like, like tone, structure, how much it should reference specifics from the call versus being more general
+
+Sarah: yep I can do that, I'll pull some examples of good follow ups from our own team actually, some of our reps are pretty good at this manually, I can use those as reference
+
+Kat: oh that's smart, yeah do that
+
+James: yeah that'd help me a lot actually, having real examples
+
+Kat: okay cool. oh wait, one more thing, did we ever hear back from that integration partner, the calendar one, I feel like that's been hanging for a while
+
+Sarah: oh yeah, sorry, I meant to bring that up, they went quiet, I followed up twice, nothing back, I think we just deprioritize it for now honestly
+
+Kat: yeah fine by me, we've got enough going on, let's shelve that
+
+Sarah: okay I'll mark it as on hold
+
+Kat: alright I think that's everything, oh actually hold on, Marcus, are you free to start thinking about the UI for Smart Follow-up soon, or are you still heads down on the dashboard rollout
+
+Marcus: I mean I can start thinking about it in parallel, once dashboard's fully rolled out probably next week I can dedicate more time, but I can sketch some early concepts now if that helps James not be blocked
+
+James: yeah that'd be great honestly, even rough concepts help me think about the API shape
+
+Kat: perfect, okay let's leave it there, thanks everyone, same time next week
