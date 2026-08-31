@@ -20,20 +20,26 @@ class AnalysisResult(BaseModel):
     output_tokens: int
 
 
-ANALYST_PROMPT = """You are analyzing a meeting's decisions against related decisions from past meetings.
+ANALYST_PROMPT = """You are analyzing a meeting's decisions and sentiment against related history from past meetings.
 
 Current meeting decisions:
 {current_decisions}
 
-Related past decisions found via search:
-{past_decisions}
+Current meeting sentiment signals:
+{current_sentiment}
+
+Past sentiment signals from earlier meetings (same speakers, chronological):
+{past_sentiment}
 
 Your job:
-1. contradictions: does any current decision conflict with or reverse a past decision? Be specific, cite both.
-2. recurring_themes: is the same topic/problem being raised repeatedly across meetings without resolution? Only flag if genuinely repeated (2+ times).
-3. risk_flags: concerning patterns like one person owning too many items, unresolved complaints, delayed decisions. Rate severity low/medium/high.
+1. contradictions: does any current decision conflict with or reverse a past decision? Cite both specifically.
+2. recurring_themes: is the same topic/problem being raised repeatedly without resolution?
+3. risk_flags: concerning patterns like one person owning too many items, unresolved
+   complaints, delayed decisions, OR a person's sentiment signals escalating/repeating
+   across multiple meetings (e.g. same person expressing frustration 2+ times with no
+   resolution — this is a HIGH severity risk). Rate severity low/medium/high.
 
-Only flag things with real evidence from the provided data. Do not speculate beyond what's given.
+Only flag things with real evidence from the provided data.
 
 Return ONLY valid JSON:
 {{
@@ -43,8 +49,12 @@ Return ONLY valid JSON:
 }}"""
 
 
-async def analyze_meeting(current_decisions: list[str], past_context: dict) -> AnalysisResult:
-    # Pair each current decision explicitly with its own retrieved matches
+async def analyze_meeting(
+    current_decisions: list[str],
+    past_context: dict,
+    current_sentiment: list = None,
+    past_sentiment: list = None
+) -> AnalysisResult:
     paired_blocks = []
     for decision in current_decisions:
         matches = past_context.get(decision, [])
@@ -53,19 +63,24 @@ async def analyze_meeting(current_decisions: list[str], past_context: dict) -> A
                 f"    - {m['content']} ({m['title']}, {m['date']}, similarity {m['similarity']:.2f})"
                 for m in matches
             )
-            paired_blocks.append(
-                f"CURRENT DECISION: {decision}\n  RELATED PAST DECISIONS:\n{match_lines}"
-            )
+            paired_blocks.append(f"CURRENT DECISION: {decision}\n  RELATED PAST DECISIONS:\n{match_lines}")
         else:
-            paired_blocks.append(
-                f"CURRENT DECISION: {decision}\n  RELATED PAST DECISIONS: none found"
-            )
+            paired_blocks.append(f"CURRENT DECISION: {decision}\n  RELATED PAST DECISIONS: none found")
 
     paired_formatted = "\n\n".join(paired_blocks)
 
+    current_sentiment_formatted = "\n".join(
+        f"  - {s.speaker} ({s.intensity}): \"{s.quote}\"" for s in (current_sentiment or [])
+    ) or "  none"
+
+    past_sentiment_formatted = "\n".join(
+        f"  - {s['speaker']} on {s['date']} ({s['intensity']}): \"{s['quote']}\"" for s in (past_sentiment or [])
+    ) or "  none"
+
     prompt = ANALYST_PROMPT.format(
         current_decisions=paired_formatted,
-        past_decisions="(included above, paired per decision)"
+        current_sentiment=current_sentiment_formatted,
+        past_sentiment=past_sentiment_formatted
     )
 
     response = await client.messages.create(

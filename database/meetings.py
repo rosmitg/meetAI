@@ -34,6 +34,14 @@ async def save_meeting(title, date, transcript, brief, extraction_result):
                 """,
                 meeting_id, a.task, a.owner, a.deadline
             )
+        for s in extraction_result.sentiment_signals:
+            await conn.execute(
+                """
+                INSERT INTO sentiment_signals (meeting_id, speaker, signal, quote, intensity, meeting_date)
+                VALUES ($1, $2, $3, $4, $5, $6)
+                """,
+                meeting_id, s.speaker, s.signal, s.quote, s.intensity, date
+            )
 
     return meeting_id
 
@@ -43,5 +51,20 @@ async def get_all_meetings():
     async with pool.acquire() as conn:
         rows = await conn.fetch(
             "SELECT id, title, date, brief FROM meetings ORDER BY date ASC"
+        )
+    return [dict(r) for r in rows]
+
+async def get_sentiment_history(speaker: str = None, exclude_meeting_id=None):
+    pool = await get_pool()
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            """
+            SELECT speaker, signal, quote, intensity, meeting_date as date
+            FROM sentiment_signals
+            WHERE ($1::text IS NULL OR speaker = $1)
+              AND ($2::uuid IS NULL OR meeting_id != $2)
+            ORDER BY meeting_date ASC
+            """,
+            speaker, exclude_meeting_id
         )
     return [dict(r) for r in rows]
