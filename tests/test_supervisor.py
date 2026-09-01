@@ -33,6 +33,8 @@ async def main():
         print(f"Decisions: {result.decisions_count} | Action items: {result.action_items_count}")
         print(f"Contradictions: {result.contradictions_count} | Risk flags: {result.risk_flags_count}")
         print(f"Cost: ${result.total_cost_estimate} | Latency: {result.total_latency_seconds}s")
+        print(f"Stage latencies: {result.stage_latencies}")
+        print(f"Stage costs: {result.stage_costs}")
 
     print(f"\n{'=' * 50}")
     print("FINAL BRIEF (Week 4):")

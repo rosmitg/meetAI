@@ -19,6 +19,8 @@ class PipelineResult(BaseModel):
     risk_flags_count: int
     total_cost_estimate: float
     total_latency_seconds: float
+    stage_latencies: dict[str, float]
+    stage_costs: dict[str, float]
     steps_completed: list[str]
     errors: list[str]
 
@@ -36,11 +38,14 @@ class Supervisor:
         self.errors = []
         self.total_cost = 0.0
         self.step_count = 0
+        self.stage_latencies = {}
+        self.stage_costs = {}
 
-    def _track_cost(self, input_tokens: int, output_tokens: int):
+    def _track_cost(self, stage: str, input_tokens: int, output_tokens: int):
         cost = (input_tokens / 1000 * COST_PER_1K_TOKENS_IN) + \
                (output_tokens / 1000 * COST_PER_1K_TOKENS_OUT)
         self.total_cost += cost
+        self.stage_costs[stage] = round(cost, 5)
 
     def _check_budget(self):
         self.step_count += 1
@@ -54,6 +59,7 @@ class Supervisor:
     ) -> PipelineResult:
         start_time = time.time()
 
+        stage_start = time.time()
         try:
             self._check_budget()
             pre = await preprocess_transcript(raw_transcript)
@@ -65,16 +71,20 @@ class Supervisor:
         except Exception as e:
             self.errors.append(f"preprocess failed: {e}")
             raise
+        self.stage_latencies["preprocess"] = round(time.time() - stage_start, 2)
 
+        stage_start = time.time()
         try:
             self._check_budget()
             extraction = await extract_meeting_info(pre.cleaned_transcript)
-            self._track_cost(extraction.input_tokens, extraction.output_tokens)
+            self._track_cost("extract", extraction.input_tokens, extraction.output_tokens)
             self.steps_completed.append("extract")
         except Exception as e:
             self.errors.append(f"extract failed: {e}")
             raise
+        self.stage_latencies["extract"] = round(time.time() - stage_start, 2)
 
+        stage_start = time.time()
         try:
             self._check_budget()
             brief_text = "\n".join(d.content for d in extraction.decisions)
@@ -87,7 +97,9 @@ class Supervisor:
         except Exception as e:
             self.errors.append(f"save_memory failed: {e}")
             raise
+        self.stage_latencies["save_memory"] = round(time.time() - stage_start, 2)
 
+        stage_start = time.time()
         try:
             self._check_budget()
             decisions_text = [d.content for d in extraction.decisions]
@@ -99,7 +111,9 @@ class Supervisor:
         except Exception as e:
             self.errors.append(f"memory_retrieval failed: {e}")
             past_context, past_sentiment = {}, []
+        self.stage_latencies["memory_retrieval"] = round(time.time() - stage_start, 2)
 
+        stage_start = time.time()
         try:
             self._check_budget()
             analysis = await analyze_meeting(
@@ -107,7 +121,7 @@ class Supervisor:
                 current_sentiment=extraction.sentiment_signals,
                 past_sentiment=past_sentiment
             )
-            self._track_cost(analysis.input_tokens, analysis.output_tokens)
+            self._track_cost("analyze", analysis.input_tokens, analysis.output_tokens)
             self.steps_completed.append("analyze")
         except Exception as e:
             self.errors.append(f"analyze failed: {e}")
@@ -116,7 +130,9 @@ class Supervisor:
                 recurring_themes = []
                 risk_flags = []
             analysis = EmptyAnalysis()
+        self.stage_latencies["analyze"] = round(time.time() - stage_start, 2)
 
+        stage_start = time.time()
         try:
             self._check_budget()
             result = await write_brief(
@@ -128,11 +144,12 @@ class Supervisor:
                 recurring_themes=analysis.recurring_themes,
                 risk_flags=analysis.risk_flags
             )
-            self._track_cost(result["input_tokens"], result["output_tokens"])
+            self._track_cost("write", result["input_tokens"], result["output_tokens"])
             self.steps_completed.append("write")
         except Exception as e:
             self.errors.append(f"write failed: {e}")
             raise
+        self.stage_latencies["write"] = round(time.time() - stage_start, 2)
 
         total_latency = time.time() - start_time
 
@@ -145,6 +162,8 @@ class Supervisor:
             risk_flags_count=len(analysis.risk_flags),
             total_cost_estimate=round(self.total_cost, 5),
             total_latency_seconds=round(total_latency, 2),
+            stage_latencies=self.stage_latencies,
+            stage_costs=self.stage_costs,
             steps_completed=self.steps_completed,
             errors=self.errors,
         )
