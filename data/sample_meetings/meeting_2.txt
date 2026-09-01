@@ -1,0 +1,87 @@
+Meeting: Fernback AI — Weekly Sync
+Date: 2026-05-12
+Attendees: Kat (CEO), Sarah (PM), James (AI/Backend Eng), Marcus (Frontend Eng)
+
+Kat: alright week two, let's do it, quick updates first like usual. Marcus how'd the full rollout go
+
+Marcus: yeah so I pushed it to everyone Thursday like planned, it's been fine, actually got a few nice comments from users, one person said it feels a lot cleaner, so that's good
+
+Kat: nice, love hearing that
+
+Marcus: yeah, also started sketching the Smart Follow-up UI, I've got some rough wireframes, nothing final, happy to show whenever James is ready to talk through the API shape
+
+James: yeah let's do that after this maybe, or I can grab you after
+
+Marcus: sounds good
+
+Kat: cool, Sarah?
+
+Sarah: so I pulled together those email examples from our reps like I said I would, sent them to James Tuesday, also did a few more customer calls, nothing hugely new, similar themes to last week, people want automation, um, also that Close integration thing came up again actually, different customer this time mentioned it
+
+Kat: hm, two people now
+
+Sarah: yeah two separate customers, still feels pretty niche though, I wouldn't prioritize it, just flagging it's not a one off anymore
+
+Kat: okay noted, let's keep an eye on it but not act yet. James, main event, how's Smart Follow-up going
+
+James: so it's uh, it's coming along, but honestly the drafts are coming out kind of robotic, like technically it's correct, it pulls in the right details from the call, but nobody would actually send this as is, it just reads like a list of facts strung together
+
+Kat: robotic how, like what's an example
+
+James: um, so like it'll say something like "during our call we discussed pricing and you mentioned a decision timeline of two weeks" which is true but like, no human writes like that, there's no warmth to it
+
+Kat: right yeah I see what you mean
+
+James: yeah I'm still tuning the prompt, trying different approaches, giving it more of Sarah's examples helped a bit actually, thank you for those by the way
+
+Sarah: no worries, glad they're helpful
+
+Kat: okay how much longer do you think, still tracking to the three weeks
+
+James: honestly not totally sure anymore, I'm also stretched pretty thin right now, there was that login bug from last week I had to jump on, and now there's another thing, one of our biggest customers is hitting some weird error with bulk import, so I've been half doing that too
+
+Kat: oh I didn't know about the bulk import thing, is that urgent
+
+James: yeah kind of, it's blocking them from getting fully set up, I'll probably need a day or two on it this week
+
+Kat: okay that's fine, handle that, we can flex the follow up timeline a bit
+
+James: yeah appreciate that, this is kind of competing for my time is all I'm saying
+
+Kat: totally fair, look, let's also just simplify things on our end, we originally scoped five different email types right, like post demo, post trial signup, re-engagement, that whole list
+
+Sarah: yeah the original list was five types
+
+Kat: let's not boil the ocean here, let's just do one to start, the post demo follow up specifically, ship that narrow, get it working really well, then expand from there once we've proven it out
+
+James: okay yeah honestly that's a relief, that's way more doable especially with everything else going on, I can focus just on that one type and get the quality really high
+
+Marcus: makes sense for me too actually, less surface area to build UI around, I was trying to figure out how to handle five different templates and it was getting complicated
+
+Kat: good, okay so new scope, one email type, post demo follow up only
+
+Sarah: I'll update the spec doc
+
+Kat: perfect, oh also, quick thing, unrelated, I saw something in the support inbox, did someone mention a client wasn't happy about something last week
+
+Sarah: oh yeah, he said the client wasn't happy, I think it was about the demo call itself actually not the emails, like something about the rep going over time or something, I want to double check before I say more, I don't want to misrepresent it
+
+Kat: yeah fair, which client was it
+
+Sarah: I'll dig up the ticket and confirm, I don't remember off the top of my head, I saw it kind of in passing
+
+Kat: okay no rush, just flag it if it turns into anything bigger
+
+Sarah: will do
+
+Kat: alright, anything else, oh actually one more, how's everyone feeling about timelines in general, are we on track for the stuff we said last week or should we adjust expectations
+
+James: I mean for my part, yeah adjusted expectations given the bulk import thing, but the narrower scope on Smart Follow-up should help balance that out
+
+Marcus: I'm good, dashboard's done, starting fresh on this
+
+Sarah: yeah I'm on track
+
+Kat: okay good, alright let's leave it there, thanks everyone, James go grab Marcus after this for the API discussion
+
+James: yep will do
